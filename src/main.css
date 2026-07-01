@@ -1,0 +1,38 @@
+
+/* Global css style */
+strong, b {
+   color: red;
+}
+
+.card h2, strong, b {
+   color: red;
+}
+
+.assistance_info, .guest_info {
+   margin-bottom: 0.5em;
+}
+
+/* Media query for desktop */
+@media screen and (min-width: 992px) and (max-width: 1199px) {
+
+}
+
+/* Media query for small smartphones and bigger. */
+@media screen and (max-width: 480px) {
+   .container h1 {
+      font-size: 2rem;
+   }
+
+   .card {
+      max-width: 350px;
+      padding: 10px;
+   }
+
+   .card h1 {
+      font-size: 1.4rem;
+   }
+
+   .card h2, p{
+      font-size: 0.8rem;
+   }
+}
