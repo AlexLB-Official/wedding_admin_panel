@@ -12,6 +12,13 @@ strong, b {
    margin-bottom: 0.5em;
 }
 
+.btn_logout {
+   background-color: red;
+   color: white;
+   margin-top: 2em;
+   margin-bottom: 2em;
+}
+
 /* Media query for desktop */
 @media screen and (min-width: 992px) and (max-width: 1199px) {
 

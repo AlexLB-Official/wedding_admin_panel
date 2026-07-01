@@ -27,6 +27,9 @@ def try_login(state):
     else:
         state.login_error = "Contraseña incorrecta. Inténtalo de nuevo."
 
+def logout(state):
+    state.is_logged_in = False
+
 # Getting data
 data = load_data()
 
@@ -125,37 +128,34 @@ with tgb.Page() as wedding_page:
     #        Login Screen
     # ****************************
 
-    with tgb.part(render=f"{not is_logged_in}"):
+    with tgb.part(render="{not is_logged_in}"):
         with tgb.part(class_name="card"):
             tgb.text("## Acceso al Panel", mode="md")
 
-            tgb.input(f"{password_input}", password=True, label="Contraseña")
+            tgb.input("{password_input}", password=True, label="Contraseña")
             tgb.button("Acceder", on_action=try_login)
 
             # Error message
-            tgb.text(f"{login_error}")
+            tgb.text("{login_error}")
 
     # ****************************
     #        Login Screen
     # ****************************
-    with tgb.part(render=f"{is_logged_in}"):
-        def logout(state):
-            state.is_logged_in = False
-
+    with tgb.part(render="{is_logged_in}"):
         with tgb.part(class_name="container text-center"):
-            # Button to logout
-            tgb.button("Cerrar sesión", on_action=logout)
-
             # Title of the page
             tgb.text("# Información de los **Formularios Completados**", mode="md")
             most_important_metrics()
             assistance_tables()
             couple_wedding_messages()
+        with tgb.part(class_name="text-center"):
+            # Button to log out
+            tgb.button("Cerrar sesión", on_action=logout, class_name="btn_logout")
 
 
 if __name__ == "__main__":
     # We prepare the environment for render
-    #port = int(os.environ.get("PORT", 5000))
+    port = int(os.environ.get("PORT", 5000))
 
     Gui(page=wedding_page).run(
         debug=True,
@@ -163,6 +163,6 @@ if __name__ == "__main__":
         dark_mode=False,
         watermark="Develop by AlexLB-Official",
         title="Wedding Form Info",
-        #host="0.0.0.0",
-        #port=port
+        host="0.0.0.0",
+        port=port
     )
