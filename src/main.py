@@ -99,6 +99,13 @@ def most_important_metrics():
 
             if not list_of_guest_with_kids:
                 tgb.text("**No hay invitados con Niños**", mode="md")
+    with tgb.layout(columns="1 1", class_name="bus_info"):
+        with tgb.part(class_name="card"):
+            tgb.text("# NºInvitados Bus de Ida", mode="md")
+            tgb.text("## {filter_by_bus_going(data)}", mode="md")
+        with tgb.part(class_name="card"):
+            tgb.text("# NºInvitados Bus de Vuelta", mode="md")
+            tgb.text("## {filter_by_bus_return(data)}", mode="md")
 
 # ****************************
 #     Table Section App
@@ -128,7 +135,7 @@ with tgb.Page() as wedding_page:
     #        Login Screen
     # ****************************
 
-    with tgb.part(render="{not is_logged_in}", class_name="login_panel_container"):
+    with tgb.part(render="{is_logged_in}", class_name="login_panel_container"):
         with tgb.part(class_name="card"):
             tgb.text("## Acceso al Panel", mode="md")
 
@@ -141,16 +148,17 @@ with tgb.Page() as wedding_page:
     # ****************************
     #        Login Screen
     # ****************************
-    with tgb.part(render="{is_logged_in}"):
+    with tgb.part(render="{not is_logged_in}"):
         with tgb.part(class_name="container text-center"):
             # Title of the page
             tgb.text("# Información de los **Formularios Completados**", mode="md")
+
             most_important_metrics()
             assistance_tables()
             couple_wedding_messages()
-        with tgb.part(class_name="text-center"):
-            # Button to log out
+        with tgb.part(class_name="button_actions"):
             tgb.button("Cerrar sesión", on_action=logout, class_name="btn_logout")
+            tgb.button("Recargar Datos", class_name="btn_recharge_data")
 
 
 if __name__ == "__main__":

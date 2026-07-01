@@ -8,16 +8,35 @@ strong, b {
    color: red;
 }
 
-.assistance_info, .guest_info {
+.assistance_info, .guest_info, .bus_info{
    margin-bottom: 0.5em;
+}
+
+.button_actions {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   gap: 1em;
+   margin-top: 2em;
+   margin-bottom: 2em;
 }
 
 .btn_logout {
    background-color: red;
    color: white;
-   margin-top: 2em;
-   margin-bottom: 2em;
+   font-weight: bold;
 }
+
+.btn_recharge_data {
+   background-color: blue;
+   color: white;
+   font-weight: bold;
+   border-color: blue;
+}
+.btn_recharge_data:hover {
+   border-color: blue;
+}
+
 
 .login_panel_container {
    display: flex;
@@ -66,8 +85,31 @@ strong, b {
       padding: 10px;
    }
 
+   .assistance_info .card h1,
+   .bus_info .card h1,
    .guest_info .card h1 {
-      font-size: 1.4rem;
+      font-size: 1.2rem;
+   }
+
+   .assistance_info_tables .card h2, p{
+      font-size: 0.8rem;
+   }
+}
+
+@media screen and (max-width: 480px) and (orientation: landscape) {
+   .container h1 {
+      font-size: 2em;
+   }
+
+   .assistance_info .card {
+      max-width: 350px;
+      padding: 10px;
+   }
+
+   .assistance_info .card h1,
+   .bus_info .card h1,
+   .guest_info .card h1 {
+      font-size: 1.2rem;
    }
 
    .assistance_info_tables .card h2, p{

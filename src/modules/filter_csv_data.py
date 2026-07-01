@@ -78,3 +78,19 @@ def filter_by_negative_assistance(data) -> pd.DataFrame:
     new_filter_data = _transform_table_data(filtered_rows)
 
     return new_filter_data
+
+def filter_by_bus_going(data) -> int:
+    filtered_rows = data.loc[data["¿Bus de Ida?"] == "Sí"]
+    bus_going = filtered_rows["¿Bus de Ida?"]
+
+    guest_number = bus_going.count()
+
+    return guest_number
+
+def filter_by_bus_return(data) -> int:
+    filtered_rows = data.loc[data["¿Bus de Vuelta?"] == "Sí"]
+    bus_return = filtered_rows["¿Bus de Ida?"]
+
+    guest_number = bus_return.count()
+
+    return guest_number
