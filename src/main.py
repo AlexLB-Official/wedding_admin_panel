@@ -30,6 +30,9 @@ def try_login(state):
 def logout(state):
     state.is_logged_in = False
 
+def recharge_data(state):
+    state.data = load_data()
+
 # Getting data
 data = load_data()
 
