@@ -1,5 +1,5 @@
 # In these module I'm going to define filter functions
-from narwhals import DataFrame
+import pandas as pd
 
 
 # Creamos función para filtración de los datos
@@ -65,14 +65,14 @@ def filter_by_guest_with_kids(data) -> list:
 
     return list_of_guest_with_kids
 
-def filter_by_affirmative_assistance(data) -> DataFrame:
+def filter_by_affirmative_assistance(data) -> pd.DataFrame:
     filtered_rows = data.loc[data["¿Asistencia?"] == "Sí"].copy()
 
     new_filter_data = _transform_table_data(filtered_rows)
 
     return new_filter_data
 
-def filter_by_negative_assistance(data) -> DataFrame:
+def filter_by_negative_assistance(data) -> pd.DataFrame:
     filtered_rows = data.loc[data["¿Asistencia?"] == "No"].copy()
 
     new_filter_data = _transform_table_data(filtered_rows)
