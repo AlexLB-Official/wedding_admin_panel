@@ -105,7 +105,7 @@ def most_important_metrics():
 # ****************************
 
 def assistance_tables():
-    with tgb.layout(columns="1 1", class_name="assistance_info"):
+    with tgb.layout(columns="1 1", class_name="assistance_info_tables"):
         with tgb.part(class_name="card"):
             tgb.text("# Listado de Invitados que asistirán a la Boda", mode="md")
             tgb.table("{filter_by_affirmative_assistance(data)}")
@@ -128,7 +128,7 @@ with tgb.Page() as wedding_page:
     #        Login Screen
     # ****************************
 
-    with tgb.part(render="{not is_logged_in}"):
+    with tgb.part(render="{not is_logged_in}", class_name="login_panel_container"):
         with tgb.part(class_name="card"):
             tgb.text("## Acceso al Panel", mode="md")
 
@@ -136,7 +136,7 @@ with tgb.Page() as wedding_page:
             tgb.button("Acceder", on_action=try_login)
 
             # Error message
-            tgb.text("{login_error}")
+            tgb.text("{login_error}", class_name="error_text")
 
     # ****************************
     #        Login Screen
