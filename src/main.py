@@ -43,11 +43,17 @@ def recharge_data(state):
 
     # We rebuild and upload the message table
     new_message_section = pd.DataFrame({
-        "Invitado": data['Nombre'] + ' ' + data["Apellidos"],
-        "Mensaje": data["Mensaje para los Novios"]
+        "Invitado": new_data['Nombre'] + ' ' + new_data["Apellidos"],
+        "Mensaje": new_data["Mensaje para los Novios"]
     })
 
-    state.message_section = message_section.dropna(subset=["Mensaje"])
+    state.message_section = new_message_section.dropna(subset=["Mensaje"])
+
+def format_list_to_md(data_list, empty_message):
+    if not data_list:
+        return f"**{empty_message}"
+
+    return  "\n\n ".join(data_list)
 
 # Getting data
 data = load_data()
@@ -74,50 +80,24 @@ def most_important_metrics():
     with tgb.layout(columns="1 1", class_name="assistance_info"):
         with tgb.part(class_name="card"):
             tgb.text("# Formularios recibidos", mode="md")
-            tgb.text(f"## {num_of_registers}", mode="md")
+            tgb.text("## {num_of_registers}", mode="md")
         with tgb.part(class_name="card"):
             tgb.text("# Total Invitados confirmados", mode="md")
-            tgb.text(f"## {total_guests}", mode="md")
+            tgb.text("## {total_guests}", mode="md")
 
     with tgb.layout(columns="1 1 1", class_name="guest_info"):
         with tgb.part(class_name="card"):
             tgb.text("# Invitados con Intolerancias", mode="md")
-
-            # We obtain the list
-            list_of_intolerant = filter_by_intolerance(data)
-
-            # Show the info
-            for intolerant in list_of_intolerant:
-                tgb.text(f"{intolerant}", mode="md")
-
-            if not list_of_intolerant:
-                tgb.text("**No hay invitados con Intolerancias**", mode="md")
+            tgb.text("{format_list_to_md(filter_by_intolerance(data), 'No hay invitados con Intolerancias')}", mode="md")
 
         with tgb.part(class_name="card"):
             tgb.text("# Invitados con Alérgias", mode="md")
-
-            # We obtain the list
-            list_of_allergic = filter_by_allergies(data)
-
             # Show the info
-            for allergic in list_of_allergic:
-                tgb.text(f"{allergic}", mode="md")
-
-            if not list_of_allergic:
-                tgb.text("**No hay invitados con Alérgias**", mode="md")
-
+            tgb.text("{format_list_to_md(filter_by_allergies(data),'No hay invitados con Alérgias')}", mode="md")
         with tgb.part(class_name="card"):
             tgb.text("# Invitados con Niños", mode="md")
-
-            # We obtain the list
-            list_of_guest_with_kids = filter_by_guest_with_kids(data)
-
             # Show the info
-            for guest_with_kids in list_of_guest_with_kids:
-                tgb.text(f"{guest_with_kids}", mode="md")
-
-            if not list_of_guest_with_kids:
-                tgb.text("**No hay invitados con Niños**", mode="md")
+            tgb.text("{format_list_to_md(filter_by_guest_with_kids(data), 'No hay invitados con Niños')}", mode="md")
     with tgb.layout(columns="1 1", class_name="bus_info"):
         with tgb.part(class_name="card"):
             tgb.text("# NºInvitados Bus de Ida", mode="md")
