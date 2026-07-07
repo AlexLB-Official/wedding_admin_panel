@@ -31,7 +31,23 @@ def logout(state):
     state.is_logged_in = False
 
 def recharge_data(state):
-    state.data = load_data()
+    # We obtain the actual data
+    new_data = load_data()
+
+    # We upload the Main DataFrame
+    state.data = new_data
+
+    # We recharge and upload the new highest metrical
+    state.num_of_registers = len(new_data)
+    state.total_guests = new_data['NºPersonas Asistencia Boda'].sum()
+
+    # We rebuild and upload the message table
+    new_message_section = pd.DataFrame({
+        "Invitado": data['Nombre'] + ' ' + data["Apellidos"],
+        "Mensaje": data["Mensaje para los Novios"]
+    })
+
+    state.message_section = message_section.dropna(subset=["Mensaje"])
 
 # Getting data
 data = load_data()
@@ -138,7 +154,7 @@ with tgb.Page() as wedding_page:
     #        Login Screen
     # ****************************
 
-    with tgb.part(render="{is_logged_in}", class_name="login_panel_container"):
+    with tgb.part(render="{not is_logged_in}", class_name="login_panel_container"):
         with tgb.part(class_name="card"):
             tgb.text("## Acceso al Panel", mode="md")
 
@@ -151,7 +167,7 @@ with tgb.Page() as wedding_page:
     # ****************************
     #        Login Screen
     # ****************************
-    with tgb.part(render="{not is_logged_in}"):
+    with tgb.part(render="{is_logged_in}"):
         with tgb.part(class_name="container text-center"):
             # Title of the page
             tgb.text("# Información de los **Formularios Completados**", mode="md")
@@ -161,7 +177,7 @@ with tgb.Page() as wedding_page:
             couple_wedding_messages()
         with tgb.part(class_name="button_actions"):
             tgb.button("Cerrar sesión", on_action=logout, class_name="btn_logout")
-            tgb.button("Recargar Datos", class_name="btn_recharge_data")
+            tgb.button("Recargar Datos", class_name="btn_recharge_data", on_action=recharge_data)
 
 
 if __name__ == "__main__":
